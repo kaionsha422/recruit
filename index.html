@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>카이온샤(KAIONSHA) - 신입 부원 모집</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    },
+                    animation: {
+                        'wave-slow': 'wave 8s cubic-bezier( 0.36, 0.45, 0.63, 0.53) infinite',
+                        'wave-fast': 'wave 5s cubic-bezier( 0.36, 0.45, 0.63, 0.53) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'bubble': 'bubble 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        wave: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        bubble: {
+                            '0%, 100%': { transform: 'translateY(0) scale(1)' },
+                            '50%': { transform: 'translateY(-10px) scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        body {
+            background-color: #f0f9ff;
+            color: #0f172a;
+            word-break: keep-all; /* 단어 단위로 줄바꿈 유지 */
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 40px -10px rgba(14, 165, 233, 0.15);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .ocean-bg {
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 100%);
+        }
+        .waves-container {
+            position: absolute;
+            bottom: -5px; /* 빈틈 방지 */
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+        .waves {
+            position: relative;
+            width: 200%;
+            height: 120px;
+        }
+        @media (min-width: 768px) {
+            .waves { height: 200px; }
+        }
+        
+        /* 물방울 이펙트 CSS 기본 설정 */
+        .water-drop {
+            position: fixed;
+            bottom: -50px;
+            border-radius: 50%;
+            pointer-events: none; /* 클릭 방해 금지 */
+            z-index: 40; /* 버튼보다 아래, 다른 요소보다 위 */
+            animation: floatUp linear forwards;
+        }
+
+        /* 파도의 푸른색 물방울 */
+        .drop-blue {
+            background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.9), rgba(14, 165, 233, 0.6));
+            box-shadow: inset -2px -2px 6px rgba(2, 132, 199, 0.4), inset 2px 2px 6px rgba(255, 255, 255, 0.8), 0 4px 8px rgba(14, 165, 233, 0.2);
+        }
+
+        /* 연하고 하얀 하늘색 물방울 */
+        .drop-lightblue {
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 1), rgba(186, 230, 253, 0.8));
+            box-shadow: inset -2px -2px 6px rgba(125, 211, 252, 0.5), inset 2px 2px 6px rgba(255, 255, 255, 0.9), 0 4px 8px rgba(125, 211, 252, 0.2);
+        }
+
+        @keyframes floatUp {
+            0% { 
+                transform: translateY(0) scale(0.5) translateX(0); 
+                opacity: 0; 
+            }
+            15% { 
+                opacity: 0.85; 
+                transform: translateY(-15vh) scale(1) translateX(10px); 
+            }
+            85% { 
+                opacity: 0.85; 
+            }
+            100% { 
+                transform: translateY(-110vh) scale(0.8) translateX(var(--end-x, 20px)); 
+                opacity: 0; 
+            }
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden relative pb-20">
+
+    <!-- Hero Section -->
+    <header class="relative ocean-bg pt-24 pb-32 lg:pt-36 lg:pb-48 flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+        
+        <!-- Background Bubbles -->
+        <div class="absolute top-20 left-10 w-16 h-16 bg-white/40 rounded-full blur-sm animate-float hidden md:block"></div>
+        <div class="absolute top-40 right-20 w-24 h-24 bg-white/30 rounded-full blur-md animate-float" style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-40 left-1/4 w-12 h-12 bg-white/50 rounded-full blur-sm animate-bubble" style="animation-delay: 2s;"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <span class="inline-block py-1.5 px-4 rounded-full bg-white/70 text-ocean-700 text-sm md:text-base font-bold tracking-wider mb-6 border border-white shadow-sm animate-bubble">
+                🌸 카이온샤 신입 부원 모집 🌸
+            </span>
+            <h1 class="text-5xl md:text-7xl font-black text-slate-800 mb-6 leading-tight tracking-tight">
+                당신의 바다<br>
+                <span class="text-gradient text-6xl md:text-8xl">카이온샤</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-ocean-800 font-bold mb-3 leading-relaxed">
+                일본음악 기반 전국 최강<br>
+                서브컬쳐 엔터테인먼트 동아리
+            </p>
+            <p class="text-sm md:text-base text-ocean-600 font-bold mb-10 tracking-wide bg-white/50 inline-block px-4 py-1.5 rounded-full">
+                ✨ 국내최초 스쿨아이돌 보유! 당신의 꿈을 현실로! ✨
+            </p>
+            <br>
+            <a href="#recruit" class="inline-block bg-ocean-500 hover:bg-ocean-600 text-white font-bold text-lg py-4 px-10 rounded-full shadow-lg shadow-ocean-400/40 transition-all hover:-translate-y-1">
+                🌊 합류하기
+            </a>
+        </div>
+
+        <!-- Animated Waves -->
+        <div class="waves-container">
+            <svg class="waves animate-wave-slow opacity-60" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="#ffffff" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,144C672,139,768,181,864,197.3C960,213,1056,203,1152,176C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+                <path fill="#ffffff" transform="translate(1440, 0)" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,144C672,139,768,181,864,197.3C960,213,1056,203,1152,176C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+        <div class="waves-container">
+            <svg class="waves animate-wave-fast" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="#f0f9ff" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,218.7C672,235,768,245,864,229.3C960,213,1056,171,1152,154.7C1248,139,1344,149,1392,154.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+                <path fill="#f0f9ff" transform="translate(1440, 0)" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,218.7C672,235,768,245,864,229.3C960,213,1056,171,1152,154.7C1248,139,1344,149,1392,154.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Intro Section -->
+    <section class="py-16 px-4 max-w-4xl mx-auto text-center">
+        <h2 class="text-2xl md:text-3xl font-black text-slate-800 mb-10">반갑습니다! 👋<br>일본음악 서브컬쳐 동아리 카이온샤입니다.</h2>
+        
+        <div class="text-base md:text-lg text-slate-700 leading-loose space-y-8 font-medium">
+            <p>
+                저희는 J-pop, 보컬로이드, 애니송, 아이돌 등<br>
+                일본 문화 & 서브컬쳐를 기반으로,<br><br>
+                이미 대학 동아리라는 한계를 넘어선!<br>
+                가장 치열하게 기획하고<br>
+                가장 빛나는 무대를 만드는<br>
+                <strong class="text-ocean-600 text-xl block mt-2">유일무이 전국 최강<br>종합 서브컬쳐 엔터테인먼트 동아리입니다.</strong>
+            </p>
+            
+            <div class="glass-card p-6 md:p-8 rounded-3xl mx-auto max-w-2xl text-left shadow-sm border border-ocean-100">
+                <p class="mb-4">저희 카이온샤는🌊</p>
+                <ul class="space-y-4 mb-4">
+                    <li class="flex items-start gap-3">
+                        <span class="text-ocean-500 mt-1">✨</span>
+                        <span>전국 최대 라이브 아이돌 플랫폼 <strong>'AZITO'</strong></span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-ocean-500 mt-1">✨</span>
+                        <span>서면 및 전포 소재의 <strong>여러 메이드 카페</strong></span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-ocean-500 mt-1">✨</span>
+                        <span>'좋은데이', '톡소다', '부산갈매기'의 주류회사 <strong>주식회사 무학</strong></span>
+                    </li>
+                </ul>
+                <p>
+                    등등 다양한 업체들과 협력을 진행했거나 이어오고 있는<br>
+                    가장 강력하고 유망한 동아리입니다.
+                </p>
+            </div>
+
+            <p class="text-lg md:text-xl font-bold text-ocean-700 bg-ocean-100/50 p-6 rounded-3xl inline-block">
+                음악뿐만 아니라 애니, 게임, 보컬로이드, 동인 행사 등<br>
+                좋아하는 장르를 함께 즐길 수 있는<br>
+                진짜 친구를 만나는 가장 빠른 길!<br><br>
+                오직 단 하나의 동아리,<br>
+                당신의 바다, 카이온샤입니다. 🌊
+            </p>
+        </div>
+    </section>
+
+    <!-- Special Perk Section (가입 특전) -->
+    <section class="pb-16 px-4 max-w-4xl mx-auto">
+        <div class="relative bg-gradient-to-r from-sky-400 via-ocean-500 to-indigo-500 p-1 rounded-3xl shadow-xl shadow-ocean-300/40 transform hover:-translate-y-1 transition-transform duration-300">
+            <div class="bg-white/95 backdrop-blur-sm rounded-[23px] px-6 py-8 text-center relative overflow-hidden">
+                <i class="fa-solid fa-gift absolute text-7xl text-ocean-50 -right-6 -bottom-6 -rotate-12"></i>
+                
+                <span class="inline-block py-1 px-4 bg-gradient-to-r from-yellow-100 to-orange-100 text-orange-600 rounded-full font-bold text-sm mb-4 shadow-sm border border-yellow-200">
+                    🎉 신규 가입 특전 🎉
+                </span>
+                <h3 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight relative z-10">
+                    지금 가입시 카이온샤 굿즈세트<br class="md:hidden">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-ocean-600 to-indigo-600">웰컴 키트</span> 제공! 🎁
+                </h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Japanese Music Section (왜 일본음악일까요) -->
+    <section class="py-16 px-4 max-w-4xl mx-auto">
+        <div class="glass-card rounded-[2.5rem] p-8 md:p-12 text-center border-t-4 border-ocean-500 relative overflow-hidden group hover:shadow-xl hover:shadow-ocean-200/40 transition-shadow duration-300">
+            <!-- Background element -->
+            <div class="absolute -top-20 -left-20 w-64 h-64 bg-ocean-100 rounded-full blur-3xl opacity-50 group-hover:scale-110 transition-transform duration-500"></div>
+            <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-sky-100 rounded-full blur-3xl opacity-50 group-hover:scale-110 transition-transform duration-500"></div>
+
+            <div class="relative z-10">
+                <span class="inline-block py-1 px-4 bg-ocean-50 text-ocean-600 rounded-full font-bold text-sm mb-4 border border-ocean-100 shadow-sm">
+                    Our Vision
+                </span>
+                <h2 class="text-3xl md:text-4xl font-black text-slate-800 mb-8">왜 일본음악일까요? 🎧</h2>
+
+                <div class="text-base md:text-lg text-slate-700 leading-loose font-medium space-y-6">
+                    <p>
+                        일본의 대중음악과 서브컬처 씬은 전 세계에서 가장<br>
+                        <strong class="text-ocean-600 text-xl block mt-2">'아마추어 창작 문화'가 고도화된 생태계</strong>입니다.
+                    </p>
+                    <p class="px-2 md:px-8">
+                        보컬로이드, 우타이테, 동인 음악 등 방구석에서 시작된 아마추어의 작은 날갯짓이<br class="hidden md:block">
+                        메이저 시장을 뒤흔드는 일이 지금 이 순간에도 일어나고 있습니다.
+                    </p>
+                    <div class="bg-white/70 p-6 rounded-2xl shadow-sm border border-white inline-block w-full">
+                        <p class="mb-2">카이온샤는 <strong>'누구나 아티스트이자 창작자가 될 수 있는 문화'</strong>를 추구합니다.</p>
+                        <p>저희는 이 폭발적인 에너지를 캠퍼스에 시스템으로써 구축했습니다.</p>
+                    </div>
+                    <p class="text-lg">
+                        완벽하지 않아도 좋습니다. <strong class="text-rose-500 font-black">그러나 치열해야 합니다.</strong>
+                    </p>
+                    <p class="text-xl md:text-2xl font-black mt-6 bg-gradient-to-r from-ocean-600 via-sky-500 to-indigo-600 bg-clip-text text-transparent">
+                        이곳은 여러분이 가진 서브컬처에 대한 열정을,<br>
+                        가장 가시적이고 프로페셔널한 결과물로 증명해 낼 수 있는<br class="hidden md:block"> 유일한 공간입니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section class="py-16 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-ocean-500 font-bold tracking-wider uppercase text-sm border-b-2 border-ocean-200 pb-1">Departments</span>
+            <h2 class="text-3xl md:text-4xl font-black text-slate-800 mt-4">모집 분야 📌</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Artist -->
+            <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-sky-200 rounded-full blur-3xl opacity-50 group-hover:opacity-80 transition-opacity"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-sky-500 text-3xl mb-6 shadow-md shadow-sky-100">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">1. 아티스트 파트</h3>
+                    <p class="text-slate-700 leading-relaxed mb-4">
+                        아이돌, 밴드, 우타이테, 힙합<br>
+                        총 4개 부로 구성된<br>
+                        카이온샤의 가장 빛나는 아티스트 집단입니다.
+                    </p>
+                    <p class="text-sm text-slate-600 bg-white/70 p-4 rounded-xl leading-relaxed">
+                        실력 있는 작곡가와 탄탄한 프로덕션 팀을 기반으로,<br>
+                        체계적인 육성 시스템을 통해 운영되고 있습니다.<br>
+                        카이온샤와 함께 가장 빛나는 당신의 꿈을 이루어보세요!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Production -->
+            <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-200 rounded-full blur-3xl opacity-50 group-hover:opacity-80 transition-opacity"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-indigo-500 text-3xl mb-6 shadow-md shadow-indigo-100">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">2. 프로덕션 파트</h3>
+                    <p class="text-slate-700 leading-relaxed mb-4">
+                        뮤직 프로덕션, 비주얼 크리에이티브,<br>라이브 익스피리언스<br>
+                        총 3개 팀으로 구성된 전문 프로듀싱 전문가 집단입니다.
+                    </p>
+                    <p class="text-sm text-slate-600 bg-white/70 p-4 rounded-xl leading-relaxed">
+                        입시 강사 출신, 현업 작곡가,<br>
+                        전문 외주 일러스트레이터, 영상 편집자 등<br>
+                        각 분야의 실력 있는 선배님들과 함께<br>
+                        핵심 역량을 키우고 실전 경험을 쌓을 수 있는<br>
+                        가장 전문성 있는 파트입니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Supporters -->
+            <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-pink-200 rounded-full blur-3xl opacity-50 group-hover:opacity-80 transition-opacity"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-pink-500 text-3xl mb-6 shadow-md shadow-pink-100">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">3. 서포터즈 파트</h3>
+                    <p class="text-slate-700 leading-relaxed mb-4">
+                        팬과 일반 부원들로 구성된<br>
+                        카이온샤의 가장 큰 주축입니다.<br><br>
+                        보컬로이드? 애니메이션? 양산형 패션?<br>무엇이든 좋습니다!
+                    </p>
+                    <p class="text-sm text-slate-600 bg-white/70 p-4 rounded-xl leading-relaxed">
+                        아티스트를 가장 눈앞에서 만나고,<br>
+                        애니메이션 속 일본 문화를 현실에서 즐기며,<br>
+                        편하게 서브컬쳐에 대해 이야기할 수 있는<br>
+                        가장 따뜻한 카이온샤의 문화를 경험합니다.<br>
+                        누구나 친구가 되어 본인이 좋아하는 이야기를<br>
+                        마음껏 펼쳐보세요.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section (주요 활동) -->
+    <section class="py-16 px-4 bg-white/40 border-y border-white/60 my-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-ocean-500 font-bold tracking-wider uppercase text-sm border-b-2 border-ocean-200 pb-1">Activities</span>
+                <h2 class="text-3xl md:text-4xl font-black text-slate-800 mt-4">카이온샤 주요 활동 🌟</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Activity 1 -->
+                <div class="glass-card rounded-3xl p-8 hover:shadow-lg hover:shadow-sky-200/50 transition-all duration-300 border-t-4 border-t-sky-400 flex flex-col">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 bg-sky-100 text-sky-500 rounded-2xl flex items-center justify-center text-xl shadow-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-slate-800">1. 아티스트 프로듀싱 및 양성</h3>
+                    </div>
+                    <div class="mb-4 text-center">
+                        <p class="text-sky-600 font-bold bg-sky-50 inline-block px-3 py-1.5 rounded-lg border border-sky-100 text-sm md:text-base">
+                            숨겨진 재능을 깨워 무대 위의 별이 되다!
+                        </p>
+                    </div>
+                    <ul class="space-y-3 text-sm md:text-base text-slate-600 bg-white/60 p-4 rounded-xl font-medium mb-6">
+                        <li>🎤 아이돌, 밴드, 우타이테, 힙합 <strong>4개 분야 주축</strong></li>
+                        <li>💎 숨겨진 원석을 찾는 <strong>잠재력 있는 아티스트 발굴</strong></li>
+                        <li>🎧 음악적 역량 강화 및 <strong>체계적인 활동 지원</strong></li>
+                    </ul>
+                    <p class="mt-auto text-ocean-600 font-bold bg-sky-50 py-3 px-4 rounded-xl inline-block border border-sky-100 text-center">
+                        ✨ 빛나는 스타가 되어 꿈을 이루어보세요.
+                    </p>
+                </div>
+
+                <!-- Activity 2 -->
+                <div class="glass-card rounded-3xl p-8 hover:shadow-lg hover:shadow-indigo-200/50 transition-all duration-300 border-t-4 border-t-indigo-400 flex flex-col">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 bg-indigo-100 text-indigo-500 rounded-2xl flex items-center justify-center text-xl shadow-sm">
+                            <i class="fa-solid fa-guitar"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-slate-800">2. 단독 및 연합라이브</h3>
+                    </div>
+                    <div class="mb-4 text-center">
+                        <p class="text-indigo-600 font-bold bg-indigo-50 inline-block px-3 py-1.5 rounded-lg border border-indigo-100 text-sm md:text-base">
+                            뜨거운 열정과 환호가 교차하는 라이브 무대!
+                        </p>
+                    </div>
+                    <ul class="space-y-3 text-sm md:text-base text-slate-600 bg-white/60 p-4 rounded-xl font-medium mb-6">
+                        <li>🎸 노력의 결실을 맺는 <strong>완성도 높은 공연 기획</strong></li>
+                        <li>🚢 자체 공연 브랜드 <strong class="text-indigo-600">‘출항’</strong>을 통한 압도적인 무대 경험</li>
+                        <li>🔥 관객과 아티스트가 음악으로 하나 되는 <strong>뜨거운 소통의 장</strong></li>
+                    </ul>
+                    <p class="mt-auto text-indigo-600 font-bold bg-indigo-50 py-3 px-4 rounded-xl inline-block border border-indigo-100 text-center">
+                        🎤 당신의 결실을 최고의 라이브로 증명하세요!
+                    </p>
+                </div>
+
+                <!-- Activity 3 -->
+                <div class="glass-card rounded-3xl p-8 hover:shadow-lg hover:shadow-pink-200/50 transition-all duration-300 border-t-4 border-t-pink-400 flex flex-col">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 bg-pink-100 text-pink-500 rounded-2xl flex items-center justify-center text-xl shadow-sm">
+                            <i class="fa-solid fa-champagne-glasses"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-slate-800">3. 다채로운 문화행사</h3>
+                    </div>
+                    <div class="mb-4 text-center">
+                        <p class="text-pink-600 font-bold bg-pink-50 inline-block px-3 py-1.5 rounded-lg border border-pink-100 text-sm md:text-base">
+                            서브컬쳐 컨텐츠가 당신의 일상으로!
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-sm md:text-base text-slate-600 bg-white/60 p-4 rounded-xl font-medium mb-6">
+                        <li>👗 서브컬처 패션의 정점 <strong>‘카이온샤 시즌 패션위크’</strong>,</li>
+                        <li>🍿 함께 감동을 나누는 <strong>‘카이온샤 극장판 상영회’</strong>,</li>
+                        <li>🤝 멤버 간의 끈끈한 유대를 다지는 <strong>‘카이온샤 교류회’</strong></li>
+                        <li>🍉 애니속 그장면 그대로 카이온샤 명물 <strong>‘계절합숙MT’</strong>,</li>
+                    </ul>
+                    <p class="mt-auto text-pink-600 font-bold bg-pink-50 py-3 px-4 rounded-xl inline-block border border-pink-100 text-center">
+                        ✨ 모든 회원이 주인공이 되는 특별한 문화를 지향합니다.
+                    </p>
+                </div>
+
+                <!-- Activity 4 -->
+                <div class="glass-card rounded-3xl p-8 hover:shadow-lg hover:shadow-amber-200/50 transition-all duration-300 border-t-4 border-t-amber-400 flex flex-col">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 bg-amber-100 text-amber-500 rounded-2xl flex items-center justify-center text-xl shadow-sm">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-slate-800">4. 각종 스터디 및 소모임</h3>
+                    </div>
+                    <div class="mb-4 text-center">
+                        <p class="text-amber-600 font-bold bg-amber-50 inline-block px-3 py-1.5 rounded-lg border border-amber-100 text-sm md:text-base">
+                            혼자 즐기던 취미를 다 함께 더 깊게!
+                        </p>
+                    </div>
+                    <ul class="space-y-3 text-sm md:text-base text-slate-600 bg-white/60 p-4 rounded-xl font-medium mb-6">
+                        <li>🎤 <strong>전문 스터디:</strong> 보컬, 미디/작곡, 일본어, 일러스트 등 실력 향상</li>
+                        <li>🎮 <strong>자율 소모임:</strong> 오타쿠 덕톡회, 게임 팟, 코스프레 준비반 등 취미 공유</li>
+                        <li>📚 <strong>재능 교환:</strong> 부원들 간의 지식 공유와 흥미로운 원데이 클래스</li>
+                    </ul>
+                    <p class="mt-auto text-amber-600 font-bold bg-amber-50 py-3 px-4 rounded-xl inline-block border border-amber-100 text-center">
+                        🤝 서로의 재능을 나누며 동반 성장하는 환경을 제공합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checklist Sections (Target & Conditions) -->
+    <section class="py-16 px-4">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12">
+            
+            <!-- Ideal Candidates -->
+            <div class="glass-card rounded-[2.5rem] p-8 md:p-10 border border-white">
+                <div class="flex flex-col items-center text-center mb-8">
+                    <div class="w-14 h-14 bg-gradient-to-br from-yellow-300 to-orange-400 rounded-full flex items-center justify-center text-white text-2xl mb-4 shadow-lg">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-black text-slate-800">💡 이런 분들을 기다립니다!</h3>
+                </div>
+                <ul class="space-y-6 text-slate-700 font-medium">
+                    <li class="flex gap-4 bg-white/60 p-4 rounded-2xl hover:bg-white transition-colors">
+                        <i class="fa-solid fa-check text-ocean-500 mt-1 text-lg shrink-0"></i>
+                        <span class="leading-relaxed">가장 빛나는 아이돌이 되어<br>펜라이트 물결 속 눈부신 별이 되고 싶나요?</span>
+                    </li>
+                    <li class="flex gap-4 bg-white/60 p-4 rounded-2xl hover:bg-white transition-colors">
+                        <i class="fa-solid fa-check text-ocean-500 mt-1 text-lg shrink-0"></i>
+                        <span class="leading-relaxed">공연장을 울리는 밴드의 주인공이 되어<br>관객의 심장을 흔들고 싶나요?</span>
+                    </li>
+                    <li class="flex gap-4 bg-white/60 p-4 rounded-2xl hover:bg-white transition-colors">
+                        <i class="fa-solid fa-check text-ocean-500 mt-1 text-lg shrink-0"></i>
+                        <span class="leading-relaxed">인기 우타이테가 되어<br>온 세상에 본인의 작업물을 널리 알리고 싶나요?</span>
+                    </li>
+                    <li class="flex gap-4 bg-white/60 p-4 rounded-2xl hover:bg-white transition-colors">
+                        <i class="fa-solid fa-check text-ocean-500 mt-1 text-lg shrink-0"></i>
+                        <span class="leading-relaxed">모니터 속 동경하던 빛나는 아티스트와<br>무대를 직접 연출하고 프로듀싱하고 싶나요?</span>
+                    </li>
+                    <li class="flex gap-4 bg-white/60 p-4 rounded-2xl hover:bg-white transition-colors">
+                        <i class="fa-solid fa-check text-ocean-500 mt-1 text-lg shrink-0"></i>
+                        <span class="leading-relaxed">애니메이션 속에서만 보던<br>여름 합숙을 현실에서 즐기고 싶나요?</span>
+                    </li>
+                    <li class="flex gap-4 bg-white/60 p-4 rounded-2xl hover:bg-white transition-colors">
+                        <i class="fa-solid fa-check text-ocean-500 mt-1 text-lg shrink-0"></i>
+                        <span class="leading-relaxed">부코와 일러페를 활보하며 코스프레를 하고,<br>일본풍 패션으로 전포 카페에 가보고 싶나요?</span>
+                    </li>
+                </ul>
+                <div class="mt-8 p-5 bg-gradient-to-r from-ocean-500 to-sky-400 rounded-2xl text-center font-bold text-white shadow-lg shadow-ocean-300/50">
+                    오직 카이온샤에서 그 꿈을 이루어드립니다. 🌊
+                </div>
+            </div>
+
+            <!-- Fun Conditions (Memes) -->
+            <div class="glass-card rounded-[2.5rem] p-8 md:p-10 border border-white">
+                <div class="flex flex-col items-center text-center mb-8">
+                    <div class="w-14 h-14 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-full flex items-center justify-center text-white text-2xl mb-4 shadow-lg">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-black text-slate-800">✅ 가입 조건</h3>
+                    <p class="text-slate-500 mt-2 font-medium">(아래 중 하나라도 공감한다면 당장 가입!)</p>
+                </div>
+                
+                <div class="flex flex-wrap gap-3 justify-center text-sm md:text-base font-medium text-slate-700">
+                    <div class="bg-white px-4 py-3 rounded-2xl border border-sky-100 shadow-sm hover:-translate-y-1 transition-transform">바운디 내한 언제오나요</div>
+                    <div class="bg-white px-4 py-3 rounded-2xl border border-sky-100 shadow-sm hover:-translate-y-1 transition-transform">J-pop 합주가 하고 싶다</div>
+                    <div class="bg-white px-4 py-3 rounded-2xl border border-sky-100 shadow-sm hover:-translate-y-1 transition-transform">리즈리사 세일러 셋업은 근본이에요 억까 ㄴㄴ</div>
+                    <div class="bg-white px-4 py-3 rounded-2xl border border-sky-100 shadow-sm hover:-translate-y-1 transition-transform">메이드 말고 지하아이돌 데뷔하고 싶다</div>
+                    <div class="bg-white px-4 py-3 rounded-2xl border border-sky-100 shadow-sm hover:-translate-y-1 transition-transform">다 함께라면 노래방도 안 부끄러워</div>
+                    <div class="bg-white px-4 py-3 rounded-2xl border border-sky-100 shadow-sm hover:-translate-y-1 transition-transform">루비쨩 하이 나니가 스키? ->오카네</div>
+                    <div class="bg-white px-4 py-3 rounded-2xl border border-sky-100 shadow-sm hover:-translate-y-1 transition-transform">히욧떼루 야츠 이루? 이네-요나wwwww</div>
+                    <div class="bg-white px-4 py-3 rounded-2xl border border-sky-100 shadow-sm hover:-translate-y-1 transition-transform">실력도 좋지만 애정이 중요합니다</div>
+                    <div class="bg-white px-4 py-3 rounded-2xl border border-sky-100 shadow-sm hover:-translate-y-1 transition-transform">당신,,, 고우시다</div>
+                    <div class="bg-white px-4 py-3 rounded-2xl border border-sky-100 shadow-sm hover:-translate-y-1 transition-transform">센스는 갈고닦는 것, 재능은 꽃피워내는 것</div>
+                    <div class="bg-white w-full text-center px-4 py-3 rounded-2xl border border-sky-100 shadow-sm hover:-translate-y-1 transition-transform">
+                        아노는 금융치료를 받은 변절자 <br><span class="text-xs text-slate-400 font-normal">(공식입장아닙니다)</span>
+                    </div>
+                    <div class="bg-white w-full text-center px-4 py-3 rounded-2xl border border-sky-100 shadow-sm hover:-translate-y-1 transition-transform">카이온샤가 부끄러워??? 어??????????</div>
+                    <div class="bg-ocean-600 text-white w-full text-center px-4 py-4 rounded-2xl font-black text-lg shadow-lg hover:bg-ocean-700 transition-colors">
+                        이엣타이가!!! 🔥
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Recruitment Info Block -->
+    <section id="recruit" class="py-16 px-4">
+        <div class="max-w-4xl mx-auto bg-white rounded-[3rem] p-8 md:p-14 shadow-2xl relative overflow-hidden border-4 border-ocean-50">
+            <!-- Decorative elements -->
+            <div class="absolute -top-32 -right-32 w-80 h-80 bg-ocean-100 rounded-full blur-3xl opacity-60"></div>
+            <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-sky-200 rounded-full blur-3xl opacity-40"></div>
+
+            <div class="relative z-10">
+                <div class="text-center mb-12">
+                    <span class="inline-block py-1 px-3 bg-ocean-100 text-ocean-600 rounded-full font-bold text-sm mb-4">Join Us</span>
+                    <h2 class="text-3xl md:text-5xl font-black text-slate-800 mb-4">모집 안내 📌</h2>
+                    <p class="text-lg text-slate-600 font-medium">
+                        <span class="text-ocean-600 font-bold">*</span> 면접이나 복잡한 절차 없이<br class="md:hidden"> 누구나 가입하실 수 있습니다
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-12">
+                    <div class="bg-ocean-50/80 backdrop-blur rounded-3xl p-6 border border-ocean-100 text-center flex flex-col items-center">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-ocean-500 text-xl mb-3 shadow-sm"><i class="fa-regular fa-calendar-check"></i></div>
+                        <h4 class="font-bold text-slate-800 text-lg mb-1">모집 기간</h4>
+                        <p class="text-slate-600 font-bold text-xl text-ocean-600">바로 지금!</p>
+                        <p class="text-sm text-slate-500 mt-1">(연중 상시 모집)</p>
+                    </div>
+                    <div class="bg-ocean-50/80 backdrop-blur rounded-3xl p-6 border border-ocean-100 text-center flex flex-col items-center">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-ocean-500 text-xl mb-3 shadow-sm"><i class="fa-solid fa-location-dot"></i></div>
+                        <h4 class="font-bold text-slate-800 text-lg mb-1">활동 장소</h4>
+                        <p class="text-slate-600 font-medium">온·오프라인, 교내·교외 동인행사 등❗</p>
+                    </div>
+                    <div class="bg-ocean-50/80 backdrop-blur rounded-3xl p-6 border border-ocean-100 text-center flex flex-col items-center">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-ocean-500 text-xl mb-3 shadow-sm"><i class="fa-solid fa-coins"></i></div>
+                        <h4 class="font-bold text-slate-800 text-lg mb-1">회비</h4>
+                        <p class="text-slate-600 font-bold text-xl">10,000원</p>
+                        <p class="text-sm text-slate-500 mt-1">신규 1회 15,000원<br>(가입비 5,000원 포함)</p>
+                    </div>
+                    <div class="bg-ocean-50/80 backdrop-blur rounded-3xl p-6 border border-ocean-100 text-center flex flex-col items-center">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-ocean-500 text-xl mb-3 shadow-sm"><i class="fa-brands fa-instagram"></i></div>
+                        <h4 class="font-bold text-slate-800 text-lg mb-1">SNS (가장 빠른 소식)</h4>
+                        <a href="https://www.instagram.com/ksu_kaionsha?igsh=aDQxemZ1cmJiYW84" target="_blank" class="text-ocean-600 font-bold hover:text-ocean-800 transition-colors underline underline-offset-4 decoration-ocean-300">
+                            @ksu_kaionsha
+                        </a>
+                        <p class="text-xs text-slate-500 mt-2">각종 스터디, 계절 합숙 등 친목 활동과<br>최신 라이브 소식 확인 가능!</p>
+                    </div>
+                </div>
+
+                <div class="text-center bg-ocean-600 rounded-3xl p-8 shadow-xl shadow-ocean-600/30">
+                    <h3 class="text-white font-black text-2xl md:text-3xl mb-2">지금 바로 가입하기!</h3>
+                    <p class="text-ocean-200 mb-6 font-medium text-sm md:text-base">입금 확인후 개별 연락드리겠습니다.</p>
+                    <a href="https://kaionsha.notion.site/240265f1c763809a8079d02e30d9d1b9" target="_blank" class="inline-flex items-center justify-center gap-3 bg-white hover:bg-ocean-50 text-ocean-700 font-black py-4 px-10 rounded-full text-lg transition-transform hover:-translate-y-1 shadow-lg w-full md:w-auto">
+                        <i class="fa-solid fa-paper-plane text-ocean-500"></i> 가입폼 작성하기
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Quote -->
+    <footer class="text-center py-16 px-4">
+        <div class="max-w-2xl mx-auto relative">
+            <i class="fa-solid fa-quote-left text-5xl text-ocean-200 mb-6 absolute -top-4 left-1/2 -translate-x-1/2 opacity-50"></i>
+            <div class="relative z-10 pt-4">
+                <p class="text-lg md:text-xl font-bold text-slate-700 mb-3 leading-loose">
+                    「俺はもっと高く跳ぶ<br>
+                    スタートに必要なのはチョコっとの好奇心くらいだよ。」
+                </p>
+                <p class="text-base md:text-lg text-slate-600 mb-8 font-medium">
+                    “시작에 필요한 것은<br class="md:hidden"> 약간의 호기심 정도야.”
+                </p>
+                <p class="text-ocean-600 font-bold bg-white inline-block px-6 py-2 rounded-full shadow-sm border border-ocean-100">
+                    - 시미즈 키요코 - (하이큐!!)
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 흩날리는 물방울 생성 스크립트 -->
+    <script>
+        function createDrop() {
+            const drop = document.createElement('div');
+            drop.classList.add('water-drop');
+            
+            // 물방울 색상 랜덤 지정 (푸른색 50%, 연한 하늘색 50%)
+            if (Math.random() > 0.5) {
+                drop.classList.add('drop-blue');
+            } else {
+                drop.classList.add('drop-lightblue');
+            }
+            
+            // 물방울 크기, 가로 위치, 애니메이션 지속 시간 랜덤 설정 (가시성을 위해 크기 살짝 증가)
+            const size = Math.random() * 20 + 8; // 8px ~ 28px
+            const left = Math.random() * 90 + 5; // 5vw ~ 95vw (모바일 화면 밖으로 넘치지 않게 조절)
+            const duration = Math.random() * 8 + 5; // 5초 ~ 13초
+            
+            // 위로 올라가면서 좌우로 흔들리는 도착 지점 랜덤 설정
+            const randomX = (Math.random() - 0.5) * 100; // -50px ~ 50px (흔들림 폭 약간 축소)
+            drop.style.setProperty('--end-x', `${randomX}px`);
+
+            drop.style.width = `${size}px`;
+            drop.style.height = `${size}px`;
+            drop.style.left = `${left}vw`;
+            drop.style.animationDuration = `${duration}s`;
+
+            document.body.appendChild(drop);
+
+            // 애니메이션 종료 후 DOM에서 물방울 요소 제거 (메모리 관리)
+            setTimeout(() => {
+                drop.remove();
+            }, duration * 1000);
+        }
+
+        // 페이지 로드 시 화면에 미리 여러 개 흩뿌리기
+        for(let i = 0; i < 15; i++) {
+            setTimeout(createDrop, Math.random() * 3000);
+        }
+        
+        // 이후 일정 간격(400ms)마다 꾸준히 물방울 생성
+        setInterval(createDrop, 400);
+    </script>
+</body>
+</html>
